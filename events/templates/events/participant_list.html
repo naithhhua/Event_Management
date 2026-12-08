@@ -19,10 +19,12 @@
 <div class="ems-card p-4 mb-4">
     <form method="get" class="row g-3 align-items-center">
         <div class="col-md-6">
+            <label for="participant-search-input" class="form-label visually-hidden">Search participants by ID, name, email, or event</label>
             <div class="ems-search-group">
                 <i class="bi bi-search ems-search-icon"></i>
                 <input
                     type="search"
+                    id="participant-search-input"
                     name="q"
                     class="form-control ems-search-input"
                     value="{{ search_query }}"
@@ -31,10 +33,11 @@
             </div>
         </div>
         <div class="col-md-4">
-            <select name="status" class="form-select">
+            <label for="participant-status-filter" class="form-label visually-hidden">Filter by attendance status</label>
+            <select id="participant-status-filter" name="status" class="form-select">
                 <option value="">All Attendance Statuses</option>
                 {% for value, label in status_choices %}
-                <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+                <option value="{{ value }}"{% if status_filter == value %} selected{% endif %}>{{ label }}</option>
                 {% endfor %}
             </select>
         </div>
